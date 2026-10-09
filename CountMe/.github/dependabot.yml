@@ -1,0 +1,31 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    ignore:
+      # OkHttp 5 renames the mock server package and artifact; migrating the tests is a deliberate task.
+      - dependency-name: "com.squareup.okhttp3:mockwebserver"
+        update-types: ["version-update:semver-major"]
+    groups:
+      androidx:
+        patterns: ["androidx.*"]
+      static-analysis:
+        patterns:
+          - "com.puppycrawl.tools:*"
+          - "net.sourceforge.pmd:*"
+          - "com.github.spotbugs*"
+          - "com.google.errorprone*"
+          - "net.ltgt.errorprone*"
+          - "com.diffplug.spotless*"
+      testing:
+        patterns: ["org.robolectric*", "com.squareup.okhttp3:mockwebserver*", "junit*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
