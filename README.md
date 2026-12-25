@@ -4,6 +4,9 @@ A collection of Android applications showcasing different development patterns a
 
 ## Projects
 
+### [CountMe](CountMe/)
+Attendance tracker with per-subject targets, safe-to-miss advice, JSON/CSV/PDF export and optional Google Drive sync.
+
 ### [Mulyam](Mulyam/)
 Stock market data and currency conversion app with secure API key management using native C++ implementation.
 
